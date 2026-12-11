@@ -110,6 +110,24 @@ export default function Contact() {
                 <Icon name="arrowUpRight" size={18} className="contact__arrow" />
               </a>
             </li>
+            {profile.phone && (
+              <>
+                <li>
+                  <a href={`https://wa.me/${profile.phone}`} target="_blank" rel="noopener noreferrer">
+                    <span className="contact__icon"><Icon name="whatsapp" /></span>
+                    <span><small>WhatsApp</small>{profile.phoneDisplay}</span>
+                    <Icon name="arrowUpRight" size={18} className="contact__arrow" />
+                  </a>
+                </li>
+                <li>
+                  <a href={`viber://chat?number=%2B${profile.phone}`}>
+                    <span className="contact__icon"><Icon name="viber" /></span>
+                    <span><small>Viber</small>{profile.phoneDisplay}</span>
+                    <Icon name="arrowUpRight" size={18} className="contact__arrow" />
+                  </a>
+                </li>
+              </>
+            )}
             {profile.linkedin && (
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
