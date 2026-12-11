@@ -19,7 +19,7 @@ function findPhoto() {
 function Portrait() {
   const photo = findPhoto();
   return (
-    <div className="hero__photo">
+    <div className={`hero__photo${photo ? ' hero__photo--img' : ''}`}>
       {photo ? (
         <Image
           src={photo}

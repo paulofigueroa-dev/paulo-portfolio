@@ -463,6 +463,9 @@ em {
     0 50px 100px -40px rgba(0, 0, 0, 0.9);
 }
 .hero__photo img { object-fit: cover; }
+/* Real photo: white backdrop to blend with the photo, shoulders anchored at the bottom, headroom on top */
+.hero__photo--img { background: #fff; }
+.hero__photo--img img { transform: scale(0.94); transform-origin: 50% 100%; }
 .hero__monogram {
   font-family: var(--serif);
   font-style: italic;
