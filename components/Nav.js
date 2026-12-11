@@ -17,13 +17,14 @@ export default function Nav() {
 
   // Highlight the section currently in view
   useEffect(() => {
-    const sections = navLinks
-      .map((l) => document.querySelector(l.href))
+    // The hero (#top) is watched too, so no menu item stays highlighted back at the top
+    const sections = ['#top', ...navLinks.map((l) => l.href)]
+      .map((sel) => document.querySelector(sel))
       .filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
+          if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : `#${e.target.id}`);
         });
       },
       { rootMargin: '-45% 0px -50% 0px' }

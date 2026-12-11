@@ -309,7 +309,15 @@ em {
   font-style: italic;
   font-size: 18px;
 }
-.nav__name { font-size: 15px; }
+.nav__name {
+  font-size: 15px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+/* Name appears in the bar once the big hero name has scrolled away */
+.nav--scrolled .nav__name,
+.nav--open .nav__name { opacity: 1; transform: none; }
 
 .nav__links { display: flex; gap: 4px; margin-left: auto; }
 .nav__links a {
@@ -421,7 +429,7 @@ em {
 
 .hero__name {
   margin-top: 26px;
-  font-size: clamp(48px, 7vw, 96px);
+  font-size: clamp(44px, 5.6vw, 84px);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.05em;
@@ -458,14 +466,14 @@ em {
     linear-gradient(160deg, #1c1f22, #101113);
   border: 1px solid var(--line-2);
   box-shadow:
-    0 0 0 12px rgba(198, 243, 109, 0.05),
-    0 0 0 13px var(--line),
+    0 0 0 8px var(--bg),
+    0 0 0 9px rgba(198, 243, 109, 0.45),
     0 50px 100px -40px rgba(0, 0, 0, 0.9);
 }
 .hero__photo img { object-fit: cover; }
 /* Real photo: white backdrop to blend with the photo, shoulders anchored at the bottom, headroom on top */
 .hero__photo--img { background: #fff; }
-.hero__photo--img img { transform: scale(0.94); transform-origin: 50% 100%; }
+.hero__photo--img img { transform: translateY(4%); }
 .hero__monogram {
   font-family: var(--serif);
   font-style: italic;
