@@ -15,7 +15,7 @@
   /* Text */
   --text: #eceae4;
   --muted: #9a9a95;
-  --faint: #6b6c69;
+  --faint: #8a8b86;
 
   /* Light sections */
   --paper: #f3f1ea;
@@ -421,18 +421,27 @@ em {
 
 .hero__hello {
   margin-top: 28px;
-  color: var(--muted);
-  font-size: clamp(17px, 1.6vw, 20px);
+  color: #b9b9b3;
+  font-size: clamp(19px, 1.9vw, 24px);
+  letter-spacing: -0.01em;
 }
 .hero__hello strong { color: var(--text); font-weight: 600; }
 .hero__title {
-  margin-top: 12px;
-  font-size: clamp(38px, 5.6vw, 72px);
+  margin-top: 16px;
+  font-size: clamp(44px, 6vw, 80px);
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1;
   letter-spacing: -0.045em;
 }
-.hero__title em { letter-spacing: -0.02em; }
+/* One beat per line, like a chorus */
+.hero__title span,
+.hero__title em { display: block; }
+.hero__title em {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
 .hero__lead {
   margin-top: 26px;
   max-width: 580px;

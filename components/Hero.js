@@ -65,7 +65,7 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__copy">
           <p className="pill" data-reveal>
-            <i className="dot dot--live" /> Available for New Projects
+            <i className="dot dot--live" /> Available for new projects
           </p>
 
           <p className="hero__hello" data-reveal style={{ '--d': '60ms' }}>
@@ -73,7 +73,7 @@ export default function Hero() {
           </p>
 
           <h1 className="hero__title" data-reveal style={{ '--d': '120ms' }}>
-            Look good. Load fast. <em>Sell more.</em>
+            <span>Look good.</span> <span>Load fast.</span> <em>Sell more.</em>
           </h1>
 
           <p className="hero__lead" data-reveal style={{ '--d': '180ms' }}>
@@ -92,7 +92,7 @@ export default function Hero() {
 
           <ul className="hero__meta" data-reveal style={{ '--d': '320ms' }}>
             <li><Icon name="pin" size={16} /> {profile.location}</li>
-            <li><Icon name="code" size={16} /> 1+ year in web development</li>
+            <li><Icon name="globe" size={16} /> Working with clients worldwide</li>
           </ul>
         </div>
 
