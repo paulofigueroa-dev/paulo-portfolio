@@ -419,8 +419,14 @@ em {
   align-items: center;
 }
 
+.hero__hello {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.6vw, 20px);
+}
+.hero__hello strong { color: var(--text); font-weight: 600; }
 .hero__title {
-  margin-top: 26px;
+  margin-top: 12px;
   font-size: clamp(38px, 5.6vw, 72px);
   font-weight: 600;
   line-height: 1.02;

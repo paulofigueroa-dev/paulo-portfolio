@@ -68,14 +68,17 @@ export default function Hero() {
             <i className="dot dot--live" /> Available for New Projects
           </p>
 
-          <h1 className="hero__title" data-reveal style={{ '--d': '80ms' }}>
-            Building Shopify Experiences That <em>Look Better</em>, Work Faster, and Convert Smarter.
+          <p className="hero__hello" data-reveal style={{ '--d': '60ms' }}>
+            Hi, I&apos;m <strong>Paulo Figueroa</strong>, Shopify Developer
+          </p>
+
+          <h1 className="hero__title" data-reveal style={{ '--d': '120ms' }}>
+            Shopify stores that <em>look better</em> and sell more.
           </h1>
 
-          <p className="hero__lead" data-reveal style={{ '--d': '160ms' }}>
-            I&apos;m Paulo Figueroa, a Shopify Developer specializing in custom Liquid development,
-            high-converting landing pages, and e-commerce optimization. I help businesses transform
-            designs and ideas into fast, scalable, and conversion-focused Shopify experiences.
+          <p className="hero__lead" data-reveal style={{ '--d': '180ms' }}>
+            I turn designs and ideas into fast, custom Shopify stores, built with clean Liquid code
+            and focused on conversions.
           </p>
 
           <div className="hero__ctas" data-reveal style={{ '--d': '240ms' }}>
