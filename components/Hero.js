@@ -1,20 +1,34 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import Image from 'next/image';
 import Icon from './Icon';
 import { profile, heroTools } from '@/lib/data';
 
+// Drop a photo into /public with one of these names and it shows up automatically.
+const PHOTO_CANDIDATES = ['paulo.jpg', 'paulo.jpeg', 'paulo.png', 'paulo.webp'];
+
+// Finds the portrait at build time. Falls back to the "PF" monogram if no file exists,
+// so a missing or misnamed photo never shows as a broken image.
+function findPhoto() {
+  const publicDir = path.join(process.cwd(), 'public');
+  const names = profile.photo ? [profile.photo.replace(/^\//, ''), ...PHOTO_CANDIDATES] : PHOTO_CANDIDATES;
+  const found = names.find((name) => fs.existsSync(path.join(publicDir, name)));
+  return found ? `/${found}` : null;
+}
+
 function Portrait() {
+  const photo = findPhoto();
   return (
     <div className="hero__photo">
-      {profile.photo ? (
+      {photo ? (
         <Image
-          src={profile.photo}
+          src={photo}
           alt={`Portrait of ${profile.name}`}
           fill
           priority
-          sizes="(max-width: 960px) 320px, 460px"
+          sizes="(max-width: 960px) 300px, 460px"
         />
       ) : (
-        // Placeholder until a photo is added in lib/data.js (profile.photo)
         <span className="hero__monogram" aria-hidden="true">PF</span>
       )}
     </div>
