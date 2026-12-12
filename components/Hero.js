@@ -69,7 +69,7 @@ export default function Hero() {
           </p>
 
           <p className="hero__hello" data-reveal style={{ '--d': '60ms' }}>
-            Hi, I&apos;m <strong>Paulo Figueroa</strong>, Shopify Developer
+            <strong>Paulo Figueroa</strong> · Shopify Developer
           </p>
 
           <h1 className="hero__title" data-reveal style={{ '--d': '120ms' }}>
