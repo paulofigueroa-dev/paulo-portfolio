@@ -73,7 +73,7 @@ export default function Hero() {
           </p>
 
           <h1 className="hero__title" data-reveal style={{ '--d': '120ms' }}>
-            Shopify stores that <em>look better</em> and sell more.
+            Look good. Load fast. <em>Sell more.</em>
           </h1>
 
           <p className="hero__lead" data-reveal style={{ '--d': '180ms' }}>
