@@ -528,7 +528,7 @@ em {
 /* Floating product card */
 .hero-card {
   position: absolute;
-  left: -40px;
+  right: -28px;
   bottom: 0;
   width: 220px;
   border: 1px solid var(--line-2);
@@ -619,7 +619,8 @@ em {
 
 @media (max-width: 960px) {
   .hero__inner { grid-template-columns: 1fr; }
-  .hero__visual { max-width: 560px; padding-left: 40px; }
+  .hero__visual { max-width: 560px; }
+  .hero-card { right: -12px; }
 }
 @media (max-width: 560px) {
   .hero__visual { padding-left: 0; padding-bottom: 0; }
