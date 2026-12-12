@@ -1,5 +1,5 @@
 import Icon from './Icon';
-import { stats, services, stack, process, strengths } from '@/lib/data';
+import { stats, services, stack, process } from '@/lib/data';
 
 export function SectionHead({ eyebrow, title, intro, light }) {
   return (
@@ -150,28 +150,6 @@ export function Process() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-export function Why() {
-  return (
-    <section className="section" id="why">
-      <div className="container">
-        <SectionHead
-          eyebrow="Why Work With Me"
-          title={<>Reliable development, <em>without</em> the guesswork.</>}
-        />
-        <div className="why">
-          {strengths.map((s, i) => (
-            <article className="why__item" key={s.title} data-reveal style={{ '--d': `${(i % 3) * 80}ms` }}>
-              <span className="why__icon"><Icon name={s.icon} size={20} /></span>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
   );

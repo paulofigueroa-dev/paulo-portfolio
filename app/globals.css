@@ -1203,34 +1203,6 @@ em {
 @media (max-width: 560px) { .process { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
-   Why
-   ========================================================================== */
-.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.why__item {
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--bg-2), var(--bg));
-  transition: border-color 0.3s var(--ease);
-}
-.why__item:hover { border-color: var(--line-2); }
-.why__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.why__item h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.why__item p { margin-top: 10px; color: var(--muted); font-size: 15px; }
-
-@media (max-width: 960px) { .why { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .why { grid-template-columns: 1fr; } }
-
-/* ==========================================================================
    Contact
    ========================================================================== */
 .contact { overflow: hidden; border-top: 1px solid var(--line); }
