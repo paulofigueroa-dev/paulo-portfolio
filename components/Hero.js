@@ -1,60 +1,27 @@
+import Image from 'next/image';
 import Icon from './Icon';
-import { profile, stack } from '@/lib/data';
+import { profile, heroTools } from '@/lib/data';
 
-const T = ({ c, children }) => <span className={`tk-${c}`}>{children}</span>;
-
-function CodeWindow() {
+function Portrait() {
   return (
-    <div className="code" aria-hidden="true">
-      <div className="code__bar">
-        <span className="dots"><i /><i /><i /></span>
-        <span className="code__tab is-active">featured-product.liquid</span>
-        <span className="code__tab">theme.js</span>
-      </div>
-      <pre className="code__body">
-        <code>
-          <span className="ln">1</span><T c="c">{'{% comment %} Custom OS 2.0 section {% endcomment %}'}</T>{'\n'}
-          <span className="ln">2</span><T c="t">{'{%'}</T> <T c="k">assign</T> product = section.settings.product <T c="t">{'%}'}</T>{'\n'}
-          <span className="ln">3</span>{'\n'}
-          <span className="ln">4</span><T c="p">{'<section'}</T> <T c="a">class</T>=<T c="s">&quot;featured-product&quot;</T><T c="p">{'>'}</T>{'\n'}
-          <span className="ln">5</span>{'  '}<T c="p">{'<h2>'}</T><T c="t">{'{{'}</T> product.title <T c="t">{'}}'}</T><T c="p">{'</h2>'}</T>{'\n'}
-          <span className="ln">6</span>{'  '}<T c="t">{'{%'}</T> <T c="k">for</T> block <T c="k">in</T> section.blocks <T c="t">{'%}'}</T>{'\n'}
-          <span className="ln">7</span>{'    '}<T c="t">{'{%'}</T> <T c="k">render</T> <T c="s">&apos;product-block&apos;</T>, block: block <T c="t">{'%}'}</T>{'\n'}
-          <span className="ln">8</span>{'  '}<T c="t">{'{%'}</T> <T c="k">endfor</T> <T c="t">{'%}'}</T>{'\n'}
-          <span className="ln">9</span>{'  '}<T c="p">{'<span>'}</T><T c="t">{'{{'}</T> product.price <T c="f">| money</T> <T c="t">{'}}'}</T><T c="p">{'</span>'}</T>{'\n'}
-          <span className="ln">10</span><T c="p">{'</section>'}</T><span className="caret" />{'\n'}
-        </code>
-      </pre>
-      <div className="code__status">
-        <span><i className="dot dot--live" /> shopify theme dev</span>
-        <span>Liquid · UTF-8</span>
-      </div>
-    </div>
-  );
-}
-
-function ProductCard() {
-  return (
-    <div className="hero-card" aria-hidden="true">
-      <div className="hero-card__img">
-        <span className="hero-card__badge">New</span>
-        <div className="hero-card__shape" />
-      </div>
-      <div className="hero-card__body">
-        <div className="sk sk--w70" />
-        <div className="sk sk--w40" />
-        <div className="hero-card__row">
-          <div className="swatches"><i /><i /><i /></div>
-          <div className="hero-card__btn">Add to cart</div>
-        </div>
-      </div>
+    <div className="hero__photo">
+      {profile.photo ? (
+        <Image
+          src={profile.photo}
+          alt={`Portrait of ${profile.name}`}
+          fill
+          priority
+          sizes="(max-width: 960px) 320px, 460px"
+        />
+      ) : (
+        // Placeholder until a photo is added in lib/data.js (profile.photo)
+        <span className="hero__monogram" aria-hidden="true">PF</span>
+      )}
     </div>
   );
 }
 
 export default function Hero() {
-  const marquee = stack.flatMap((s) => s.items);
-
   return (
     <section className="hero" id="top">
       <div className="hero__bg" aria-hidden="true">
@@ -68,20 +35,20 @@ export default function Hero() {
             <i className="dot dot--live" /> Available for new projects
           </p>
 
-          <p className="hero__hello" data-reveal style={{ '--d': '60ms' }}>
-            <strong>Paulo Figueroa</strong> · Shopify Developer
-          </p>
-
-          <h1 className="hero__title" data-reveal style={{ '--d': '120ms' }}>
-            <span>Look good.</span> <span>Load fast.</span> <em>Sell more.</em>
+          <h1 className="hero__name" data-reveal style={{ '--d': '80ms' }}>
+            {profile.name}
           </h1>
 
-          <p className="hero__lead" data-reveal style={{ '--d': '180ms' }}>
-            I turn designs and ideas into fast, custom Shopify stores, built with clean Liquid code
-            and focused on conversions.
+          <p className="hero__tagline" data-reveal style={{ '--d': '140ms' }}>
+            Look good. Load fast. <em>Sell more.</em>
           </p>
 
-          <div className="hero__ctas" data-reveal style={{ '--d': '240ms' }}>
+          <p className="hero__lead" data-reveal style={{ '--d': '200ms' }}>
+            Shopify Developer from the Philippines. I turn designs and ideas into fast, custom
+            Shopify stores, built with clean Liquid code and focused on conversions.
+          </p>
+
+          <div className="hero__ctas" data-reveal style={{ '--d': '260ms' }}>
             <a href="#contact" className="btn btn--primary">
               Start a Project <Icon name="arrow" size={18} />
             </a>
@@ -89,25 +56,20 @@ export default function Hero() {
               Explore My Work
             </a>
           </div>
-
-          <ul className="hero__meta" data-reveal style={{ '--d': '320ms' }}>
-            <li><Icon name="pin" size={16} /> {profile.location}</li>
-            <li><Icon name="globe" size={16} /> Working with clients worldwide</li>
-          </ul>
         </div>
 
-        <div className="hero__visual" data-reveal style={{ '--d': '200ms' }}>
-          <CodeWindow />
-          <ProductCard />
+        <div className="hero__visual" data-reveal style={{ '--d': '160ms' }}>
+          <Portrait />
         </div>
       </div>
 
-      <div className="marquee" aria-label="Technologies I work with">
-        <div className="marquee__track">
-          {[...marquee, ...marquee].map((t, i) => (
-            <span key={i} aria-hidden={i >= marquee.length ? 'true' : undefined}>{t}</span>
+      <div className="container hero__tools" data-reveal style={{ '--d': '320ms' }}>
+        <p className="hero__tools-label">Tools I work with</p>
+        <ul>
+          {heroTools.map((t) => (
+            <li key={t}>{t}</li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
