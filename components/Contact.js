@@ -67,7 +67,7 @@ export default function Contact() {
           onChange={onChange}
           placeholder={props.placeholder}
           aria-invalid={!!errors[name]}
-          aria-describedby={errors[name] ? `e-${name}` : undefined}
+          aria-describedby={errors[name] ? `e-${name}` : props.hint ? `h-${name}` : undefined}
         />
       ) : (
         <input
@@ -79,10 +79,12 @@ export default function Contact() {
           onChange={onChange}
           placeholder={props.placeholder}
           aria-invalid={!!errors[name]}
-          aria-describedby={errors[name] ? `e-${name}` : undefined}
+          aria-describedby={errors[name] ? `e-${name}` : props.hint ? `h-${name}` : undefined}
         />
       )}
-      {errors[name] && <p className="field__error" id={`e-${name}`}>{errors[name]}</p>}
+      {errors[name]
+        ? <p className="field__error" id={`e-${name}`}>{errors[name]}</p>
+        : props.hint && <p className="field__hint" id={`h-${name}`}>{props.hint}</p>}
     </div>
   );
 
@@ -133,11 +135,11 @@ export default function Contact() {
           ) : (
             <form className="form" onSubmit={onSubmit} noValidate>
               <div className="form__row">
-                {field('name', 'Name', { autoComplete: 'name', placeholder: 'Your name' })}
-                {field('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@company.com' })}
+                {field('name', 'Your name', { autoComplete: 'name', placeholder: 'e.g. Maria Santos' })}
+                {field('email', 'Your email', { type: 'email', autoComplete: 'email', placeholder: 'you@company.com', hint: 'So I can reply to you.' })}
               </div>
-              {field('subject', 'Subject', { placeholder: 'e.g. Custom Shopify section' })}
-              {field('message', 'Message', { textarea: true, placeholder: 'Tell me about your project, timeline and goals…' })}
+              {field('subject', 'What do you need?', { placeholder: 'e.g. Custom Shopify section' })}
+              {field('message', 'Project details', { textarea: true, placeholder: 'Tell me about your project, timeline and goals…' })}
 
               {/* Honeypot field for bots — hidden from people */}
               <div className="hp" aria-hidden="true">

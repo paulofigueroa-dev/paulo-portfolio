@@ -50,7 +50,7 @@ export async function POST(request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error('[contact] RESEND_API_KEY is not set');
-    return fail('The contact form is not available right now.', 503);
+    return fail('Sorry, the form isn\'t working at the moment.', 503);
   }
 
   const to = process.env.CONTACT_TO_EMAIL || 'pauloofigueroa@gmail.com';
