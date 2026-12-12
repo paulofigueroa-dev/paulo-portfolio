@@ -436,12 +436,8 @@ em {
 /* One beat per line, like a chorus */
 .hero__title span,
 .hero__title em { display: block; }
-.hero__title em {
-  font-family: var(--sans);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-}
+/* Same serif italic accent as every other heading; slightly larger so it holds its own next to the bold lines */
+.hero__title em { font-size: 1.1em; line-height: 0.95; letter-spacing: -0.02em; }
 .hero__lead {
   margin-top: 26px;
   max-width: 580px;
