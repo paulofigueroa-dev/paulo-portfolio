@@ -485,7 +485,7 @@ em {
 }
 
 /* Tools row */
-.hero__tools { margin-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(48px, 6vw, 72px); }
+.hero__tools { margin-top: clamp(56px, 7vw, 88px); }
 .hero__tools-label {
   margin-bottom: 16px;
   color: var(--faint);
@@ -1320,3 +1320,21 @@ em {
   font-size: 14px; font-weight: 500; color: var(--accent);
 }
 .project__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Store names row under the hero tools */
+.hero__stores { margin-top: clamp(28px, 3.5vw, 40px); padding-bottom: clamp(48px, 6vw, 72px); }
+.hero__stores ul { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+.hero__stores li { display: flex; align-items: center; }
+.hero__stores li + li::before {
+  content: ''; width: 4px; height: 4px; margin: 0 18px; border-radius: 50%; background: var(--line-2);
+}
+.hero__stores a {
+  color: var(--muted); font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  transition: color 0.25s;
+}
+.hero__stores a:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .hero__stores ul { gap: 8px 20px; }
+  .hero__stores li + li::before { display: none; }
+  .hero__stores a { font-size: 16px; }
+}

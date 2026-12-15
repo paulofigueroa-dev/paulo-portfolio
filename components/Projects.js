@@ -80,7 +80,7 @@ export default function Projects() {
         <div className="work-head">
           <SectionHead
             eyebrow="Selected Projects"
-            title={<>Work that ships, <em>quietly</em> and confidently.</>}
+            title={<>Real stores, <em>live</em> and selling right now.</>}
             intro="Live Shopify stores I have worked on, from UK pet and lifestyle brands to US fine jewelry and skincare. Click any store to see it live."
           />
           <div className="filters" role="toolbar" aria-label="Filter projects by category" data-reveal>

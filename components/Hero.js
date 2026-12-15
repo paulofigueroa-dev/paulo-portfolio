@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Icon from './Icon';
-import { profile, heroTools } from '@/lib/data';
+import { profile, heroTools, projects } from '@/lib/data';
 import { findPhoto } from '@/lib/photo';
 
 function Portrait() {
@@ -69,6 +69,17 @@ export default function Hero() {
         <ul>
           {heroTools.map((t) => (
             <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="container hero__stores" data-reveal style={{ '--d': '380ms' }}>
+        <p className="hero__tools-label">Stores I've worked on</p>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.title}>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a>
+            </li>
           ))}
         </ul>
       </div>

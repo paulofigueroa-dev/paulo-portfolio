@@ -18,7 +18,7 @@ export default function Nav() {
   // Highlight the section currently in view
   useEffect(() => {
     // The hero (#top) is watched too, so no menu item stays highlighted back at the top
-    const sections = ['#top', ...navLinks.map((l) => l.href)]
+    const sections = ['#top', ...navLinks.map((l) => l.href).filter((h) => h.startsWith('#'))]
       .map((sel) => document.querySelector(sel))
       .filter(Boolean);
     const io = new IntersectionObserver(

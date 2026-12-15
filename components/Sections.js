@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Icon from './Icon';
-import { stats, services, stack, process } from '@/lib/data';
+import { stats, services, stack, process, projects } from '@/lib/data';
 import { findPhoto } from '@/lib/photo';
 import { SectionHead } from './SectionHead';
 
@@ -12,7 +12,7 @@ export function Stats() {
       <div className="container stats__grid">
         {stats.map((s, i) => (
           <div className="stat" key={s.label} data-reveal style={{ '--d': `${i * 80}ms` }}>
-            <p className="stat__value">{s.value}</p>
+            <p className="stat__value">{s.value === 'STORE_COUNT' ? projects.length : s.value}</p>
             <p className="stat__label">{s.label}</p>
             <p className="stat__note">{s.note}</p>
           </div>
