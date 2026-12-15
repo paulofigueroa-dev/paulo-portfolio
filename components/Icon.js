@@ -109,6 +109,13 @@ const paths = {
       <path d="M13.2 6.4a3.4 3.4 0 012.8 2.8" />
     </>
   ),
+  download: (
+    <>
+      <path d="M12 4v11" />
+      <path d="M7 10.5l5 5 5-5" />
+      <path d="M5 20h14" />
+    </>
+  ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   alert: (
     <>

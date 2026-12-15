@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Icon from './Icon';
 import { profile, heroTools } from '@/lib/data';
-import { findPhoto } from '@/lib/photo';
+import { findPhoto, findResume } from '@/lib/photo';
 
 function Portrait() {
   const photo = findPhoto();
@@ -23,6 +23,7 @@ function Portrait() {
 }
 
 export default function Hero() {
+  const resume = findResume();
   return (
     <section className="hero" id="top">
       <div className="hero__bg" aria-hidden="true">
@@ -53,9 +54,15 @@ export default function Hero() {
             <a href="#contact" className="btn btn--primary">
               Start a Project <Icon name="arrow" size={18} />
             </a>
-            <a href="#work" className="btn btn--ghost">
-              Explore My Work
-            </a>
+            {resume ? (
+              <a href={resume} className="btn btn--ghost" download="Paulo-Figueroa-Resume.pdf">
+                Download Resume <Icon name="download" size={18} className="btn__icon-down" />
+              </a>
+            ) : (
+              <a href="#work" className="btn btn--ghost">
+                Explore My Work
+              </a>
+            )}
           </div>
         </div>
 
