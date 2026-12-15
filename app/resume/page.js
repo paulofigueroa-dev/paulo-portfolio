@@ -1,6 +1,6 @@
 import Icon from '@/components/Icon';
 import PrintButton from '@/components/PrintButton';
-import { profile, resume, stack } from '@/lib/data';
+import { profile, resume, stack, projects } from '@/lib/data';
 import { findResume } from '@/lib/photo';
 
 export const metadata = {
@@ -60,6 +60,23 @@ export default function ResumePage() {
             <p className="resume__skill" key={g.category}>
               <strong>{g.category}:</strong> {g.items.join(', ')}
             </p>
+          ))}
+        </section>
+
+        <section className="resume__section">
+          <h2>Shopify Projects</h2>
+          {projects.map((p) => (
+            <div className="resume__item" key={p.title}>
+              <h3>{p.title}</h3>
+              <p className="resume__meta">
+                {[p.role, p.industry.replace(' · ', ', '), p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')].join(' | ')}
+              </p>
+              <ul>
+                <li>{p.desc}</li>
+                {p.contributions?.map((c) => <li key={c}>{c}</li>)}
+                <li>Tools: {p.tech.join(', ')}</li>
+              </ul>
+            </div>
           ))}
         </section>
 

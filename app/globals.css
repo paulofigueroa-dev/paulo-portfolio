@@ -1296,3 +1296,27 @@ em {
   .resume__item h3 { font-size: 11pt; }
   .resume__item { break-inside: avoid; }
 }
+
+/* ---------- Project screenshots ---------- */
+.project__shot {
+  display: flex; flex-direction: column; height: 100%;
+  border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1px solid var(--line); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.project__shot-bar {
+  display: flex; align-items: center; gap: 6px; padding: 9px 12px;
+  background: #1d1f23; border-bottom: 1px solid var(--line);
+}
+.project__shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.project__shot-bar b {
+  margin-left: 8px; font: 500 11px/1 var(--mono, monospace); color: var(--faint);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.project__shot-img { position: relative; display: block; flex: 1; min-height: 220px; aspect-ratio: 16 / 10; overflow: hidden; }
+.project__shot-img img { object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease); }
+.project:hover .project__shot-img img { transform: scale(1.03); }
+.project__link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-size: 14px; font-weight: 500; color: var(--accent);
+}
+.project__link:hover { text-decoration: underline; text-underline-offset: 4px; }
