@@ -61,7 +61,7 @@ export default function Contact() {
             )}
           </ul>
           <p className="contact__note">
-            <i className="dot dot--live" /> Available for new projects, usually replying within 1–2 business days.
+            <i className="dot dot--live" /> Available for new projects. I reply right away.
           </p>
         </div>
       </div>
