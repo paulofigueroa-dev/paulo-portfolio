@@ -1248,6 +1248,7 @@ em {
 }
 
 /* ---------- Resume page ---------- */
+/* Single column, standard headings, plain text: parses cleanly in ATS when saved as PDF. */
 .resume-page { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 96px); }
 .resume__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .resume__back { color: var(--muted); font-size: 14px; }
@@ -1261,33 +1262,37 @@ em {
   padding: clamp(28px, 5vw, 56px);
 }
 .resume__head { border-bottom: 1px solid rgba(0, 0, 0, 0.12); padding-bottom: 20px; margin-bottom: 8px; }
-.resume__head h1 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
-.resume__title { font-family: var(--serif); font-style: italic; font-size: 22px; color: #3d6b00; margin-top: 4px; }
-.resume__contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 14px; color: #4a4b47; }
-.resume__contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.resume__section { padding-block: 22px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.resume__head h1 { font-size: clamp(32px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.resume__title { font-size: 18px; font-weight: 600; color: #3d6b00; margin-top: 4px; }
+.resume__contact { margin-top: 10px; font-size: 14px; color: #4a4b47; }
+.resume__section { padding-block: 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
 .resume__section:last-of-type { border-bottom: 0; }
-.resume__section h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5b5c57; margin-bottom: 12px; }
+.resume__section h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
 .resume__section p, .resume__section li { font-size: 15px; line-height: 1.6; }
-.resume__section ul { padding-left: 18px; list-style: disc; }
-.resume__skills { display: grid; gap: 8px; }
-.resume__skills div { display: grid; grid-template-columns: 200px 1fr; gap: 12px; font-size: 15px; }
-.resume__skills dt { font-weight: 600; }
-.resume__item + .resume__item { margin-top: 18px; }
-.resume__item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
-.resume__item-head h3 { font-size: 16px; font-weight: 600; }
-.resume__item-head h3 span { font-weight: 400; color: #4a4b47; }
-.resume__dates { font-size: 14px; color: #5b5c57; white-space: nowrap; }
-.resume__note { color: #4a4b47; }
+.resume__section ul { padding-left: 18px; list-style: disc; margin-top: 4px; }
+.resume__skill + .resume__skill { margin-top: 4px; }
+.resume__item + .resume__item { margin-top: 16px; }
+.resume__item h3 { font-size: 16px; font-weight: 700; }
+.resume__meta { color: #4a4b47; }
 .resume__coming { display: inline-flex; align-items: center; gap: 10px; color: #4a4b47; font-style: italic; }
 .resume__foot { padding-top: 24px; }
-@media (max-width: 640px) {
-  .resume__skills div { grid-template-columns: 1fr; gap: 2px; }
-}
+
 @media print {
-  body { background: #fff; }
-  .resume__bar, .resume__foot, .skip-link { display: none !important; }
+  @page { size: auto; margin: 0.6in; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .resume__bar, .resume__foot, .skip-link, .resume__section--empty { display: none !important; }
   .resume-page { padding: 0; }
-  .resume { max-width: none; padding: 0; border-radius: 0; background: #fff; }
-  .resume__coming .dot { display: none; }
+  .resume {
+    max-width: none; padding: 0; border-radius: 0; background: #fff; color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .resume * { color: #000 !important; }
+  .resume__head { border-bottom: 1px solid #000; padding-bottom: 8pt; }
+  .resume__head h1 { font-size: 20pt; letter-spacing: 0; }
+  .resume__title { font-size: 12pt; }
+  .resume__contact, .resume__section p, .resume__section li { font-size: 10.5pt; line-height: 1.4; }
+  .resume__section { padding-block: 8pt; border-bottom: 0; }
+  .resume__section h2 { font-size: 11pt; border-bottom: 1px solid #999; padding-bottom: 2pt; margin-bottom: 6pt; }
+  .resume__item h3 { font-size: 11pt; }
+  .resume__item { break-inside: avoid; }
 }

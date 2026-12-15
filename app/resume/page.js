@@ -38,42 +38,40 @@ export default function ResumePage() {
           <h1>{profile.name}</h1>
           <p className="resume__title">Shopify Developer</p>
           <p className="resume__contact">
-            <span>{profile.location}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <span>{profile.phoneDisplay}</span>
-            {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
+            {[
+              profile.location.replace(' · ', ' (') + (profile.location.includes(' · ') ? ')' : ''),
+              profile.phoneDisplay,
+              profile.email,
+              profile.linkedin && profile.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
+            ]
+              .filter(Boolean)
+              .join(' | ')}
           </p>
         </header>
 
         <section className="resume__section">
-          <h2>Summary</h2>
+          <h2>Professional Summary</h2>
           <p>{resume.summary}</p>
         </section>
 
         <section className="resume__section">
           <h2>Skills</h2>
-          <dl className="resume__skills">
-            {stack.map((g) => (
-              <div key={g.category}>
-                <dt>{g.category}</dt>
-                <dd>{g.items.join(', ')}</dd>
-              </div>
-            ))}
-          </dl>
+          {stack.map((g) => (
+            <p className="resume__skill" key={g.category}>
+              <strong>{g.category}:</strong> {g.items.join(', ')}
+            </p>
+          ))}
         </section>
 
-        <section className="resume__section">
-          <h2>Experience</h2>
+        <section className={`resume__section${resume.experience.length ? '' : ' resume__section--empty'}`}>
+          <h2>Work Experience</h2>
           {resume.experience.length ? (
             resume.experience.map((job) => (
               <div className="resume__item" key={`${job.role}-${job.company}-${job.start}`}>
-                <div className="resume__item-head">
-                  <h3>
-                    {job.role}
-                    <span> · {job.company}{job.type ? ` (${job.type})` : ''}</span>
-                  </h3>
-                  <p className="resume__dates">{job.start} – {job.end}</p>
-                </div>
+                <h3>{job.role}</h3>
+                <p className="resume__meta">
+                  {[job.company, job.type, `${job.start} – ${job.end}`].filter(Boolean).join(' | ')}
+                </p>
                 {job.points?.length > 0 && (
                   <ul>{job.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 )}
@@ -88,11 +86,9 @@ export default function ResumePage() {
           <h2>Education</h2>
           {resume.education.map((e) => (
             <div className="resume__item" key={e.degree}>
-              <div className="resume__item-head">
-                <h3>{e.degree}<span> · {e.school}</span></h3>
-                <p className="resume__dates">{e.dates}</p>
-              </div>
-              {e.note && <p className="resume__note">{e.note}</p>}
+              <h3>{e.degree}</h3>
+              <p className="resume__meta">{[e.school, e.dates].filter(Boolean).join(' | ')}</p>
+              {e.note && <ul><li>{e.note}</li></ul>}
             </div>
           ))}
         </section>
