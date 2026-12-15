@@ -1034,7 +1034,7 @@ em {
 }
 /* Real photo in the About card: larger, zoomed in on the face */
 .about__avatar--img { position: relative; width: 64px; height: 64px; overflow: hidden; background: #fff; }
-.about__avatar--img img { object-fit: cover; transform: scale(1.5); transform-origin: 50% 30%; }
+.about__avatar--img img { object-fit: cover; transform: translateY(8%) scale(1.3); transform-origin: 50% 0; }
 .about__name { font-weight: 600; }
 .about__role { color: var(--ink-muted); font-size: 14px; }
 
@@ -1126,7 +1126,7 @@ em {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(40px, 7vw, 90px);
-  align-items: start;
+  align-items: center;
 }
 .contact__title {
   font-size: clamp(36px, 5vw, 64px);
@@ -1168,90 +1168,36 @@ em {
 .contact__arrow { margin-left: auto; flex-shrink: 0; color: var(--faint); transition: transform 0.25s var(--ease), color 0.25s; }
 .contact__links a:hover .contact__arrow { color: var(--accent); transform: translate(2px, -2px); }
 
-.contact__form-wrap {
+.contact__card {
   padding: clamp(24px, 3vw, 36px);
   border: 1px solid var(--line-2);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
 }
-
-.form { display: grid; gap: 18px; }
-.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-.field { display: grid; gap: 8px; align-content: start; }
-.field label { color: var(--muted); font-size: 13.5px; font-weight: 500; }
-.field input,
-.field textarea {
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid var(--line-2);
-  border-radius: 12px;
-  background: var(--bg);
-  font-size: 15px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+.contact__card-title {
+  margin-bottom: 18px;
+  color: var(--faint);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-.field textarea { resize: vertical; min-height: 140px; }
-.field input::placeholder,
-.field textarea::placeholder { color: var(--faint); }
-.field input:hover,
-.field textarea:hover { border-color: rgba(255, 255, 255, 0.24); }
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.field--error input,
-.field--error textarea { border-color: var(--danger); }
-.field--error input:focus,
-.field--error textarea:focus { box-shadow: 0 0 0 3px rgba(255, 138, 122, 0.15); }
-.field__error { color: var(--danger); font-size: 13px; }
-.field__hint { color: var(--faint); font-size: 13px; }
-
-.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-
-.form-alert {
+.contact__card .contact__links { margin-top: 0; max-width: none; }
+.contact__card .contact__links a { background: var(--bg); padding-block: 16px; }
+.contact__card .contact__links a:hover { background: var(--bg-2); border-color: var(--accent); }
+.contact__note {
   display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 138, 122, 0.35);
-  border-radius: 12px;
-  background: rgba(255, 138, 122, 0.08);
-  color: #ffd0c8;
+  margin-top: 20px;
+  color: var(--muted);
   font-size: 14px;
 }
-.form-alert svg { flex-shrink: 0; margin-top: 2px; color: var(--danger); }
-.form-alert a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-
-.spinner {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid rgba(18, 22, 10, 0.3);
-  border-top-color: var(--accent-ink);
-  animation: spin 0.8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.form-state { display: grid; justify-items: start; gap: 14px; padding-block: 24px; }
-.form-state__icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.form-state h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.025em; }
-.form-state p { color: var(--muted); }
-.form-state .btn { margin-top: 8px; }
+.contact__note .dot { flex-shrink: 0; }
 
 @media (max-width: 900px) {
   .contact__inner { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .form__row { grid-template-columns: 1fr; }
 }
 
 /* ==========================================================================
