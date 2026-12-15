@@ -1,15 +1,10 @@
+import Image from 'next/image';
 import Icon from './Icon';
 import { stats, services, stack, process } from '@/lib/data';
+import { findPhoto } from '@/lib/photo';
+import { SectionHead } from './SectionHead';
 
-export function SectionHead({ eyebrow, title, intro, light }) {
-  return (
-    <div className={`section-head ${light ? 'section-head--light' : ''}`} data-reveal>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="section-title">{title}</h2>
-      {intro && <p className="section-intro">{intro}</p>}
-    </div>
-  );
-}
+export { SectionHead };
 
 export function Stats() {
   return (
@@ -60,7 +55,7 @@ export function Stack() {
         <SectionHead
           eyebrow="Technologies & Tools"
           title={<>The stack behind the <em>storefronts</em>.</>}
-          intro="Tools I use daily to build, extend, measure and optimize Shopify stores — plus the full-stack foundation underneath."
+          intro="Tools I use daily to build, extend, measure and optimize Shopify stores."
         />
         <div className="stack">
           {stack.map((group, gi) => (
@@ -83,6 +78,7 @@ export function Stack() {
 }
 
 export function About() {
+  const photo = findPhoto();
   return (
     <section className="section section--light" id="about">
       <div className="container about">
@@ -92,7 +88,9 @@ export function About() {
             A developer who understands that great e-commerce is <em>more than good design.</em>
           </h2>
           <div className="about__card">
-            <div className="about__avatar" aria-hidden="true">PF</div>
+            <div className={`about__avatar${photo ? ' about__avatar--img' : ''}`} aria-hidden="true">
+              {photo ? <Image src={photo.src} alt="" fill sizes="128px" /> : 'PF'}
+            </div>
             <div>
               <p className="about__name">Paulo Figueroa</p>
               <p className="about__role">Shopify Developer · Philippines · Remote</p>
@@ -102,17 +100,13 @@ export function About() {
 
         <div className="about__right" data-reveal style={{ '--d': '120ms' }}>
           <p>
-            I&apos;m Paulo, a Shopify Developer from the Philippines with over a year of experience
+            I&apos;m Paulo, a Shopify Developer from the Philippines with over two years of experience
             building, customizing, and optimizing e-commerce websites for international clients.
           </p>
           <p>
             My work combines technical development and practical business thinking. I enjoy transforming
             designs into functional Shopify experiences, solving complex storefront challenges, and building
             solutions that make e-commerce operations more efficient.
-          </p>
-          <p>
-            Beyond Shopify, my full-stack development background allows me to work across frontend, backend,
-            databases, and third-party integrations.
           </p>
           <p className="about__goal">
             My goal is simple: build reliable, scalable, and high-performing digital experiences that help
@@ -123,7 +117,7 @@ export function About() {
             <div><dt>Focus</dt><dd>Shopify &amp; Liquid development</dd></div>
             <div><dt>Approach</dt><dd>Clean, maintainable, business-driven code</dd></div>
             <div><dt>Works with</dt><dd>Brands, agencies &amp; startups worldwide</dd></div>
-            <div><dt>Background</dt><dd>Full-stack: Angular, PHP, MySQL, APIs</dd></div>
+            <div><dt>Specialty</dt><dd>Figma to Shopify, speed &amp; CRO</dd></div>
           </dl>
         </div>
       </div>

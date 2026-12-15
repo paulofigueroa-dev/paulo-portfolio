@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { projects, projectFilters } from '@/lib/data';
 import ProjectPreview from './ProjectPreview';
-import { SectionHead } from './Sections';
+import { SectionHead } from './SectionHead';
 
 function ProjectCard({ p, featured, index }) {
   return (

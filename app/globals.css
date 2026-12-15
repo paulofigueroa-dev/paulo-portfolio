@@ -1032,6 +1032,9 @@ em {
   font-style: italic;
   font-size: 22px;
 }
+/* Real photo in the About card: larger, zoomed in on the face */
+.about__avatar--img { position: relative; width: 64px; height: 64px; overflow: hidden; background: #fff; }
+.about__avatar--img img { object-fit: cover; transform: scale(1.5); transform-origin: 50% 30%; }
 .about__name { font-weight: 600; }
 .about__role { color: var(--ink-muted); font-size: 14px; }
 

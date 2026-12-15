@@ -1,5 +1,6 @@
 import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { profile } from '@/lib/data';
+import { siteUrl } from '@/lib/site';
 import './globals.css';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -12,7 +13,6 @@ const serif = Instrument_Serif({
 });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 const description =
   'Paulo Figueroa is a Shopify Developer specializing in custom Liquid development, high-converting landing pages, and e-commerce optimization for brands worldwide.';
 
@@ -42,7 +42,7 @@ export const metadata = {
     locale: 'en_US',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: `${profile.name} | Shopify Developer`,
     description,
   },
