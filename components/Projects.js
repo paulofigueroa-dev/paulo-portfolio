@@ -110,8 +110,8 @@ export default function Projects() {
               key={p.title}
               p={p}
               index={i}
-              // First card is featured; the last card also spans full width if it would otherwise sit alone
-              featured={(i === 0 && list.length > 1) || (i === list.length - 1 && i > 0 && (list.length - 1) % 2 === 1)}
+              // Cards sit in equal pairs; only a leftover last card spans the full width
+              featured={i === list.length - 1 && list.length % 2 === 1}
             />
           ))}
         </div>
